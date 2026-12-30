@@ -1,0 +1,321 @@
+/* ==========================================================
+   SAKURA v0.9.14 — BALANCED DENSE PETALS & BACKGROUND DEPTH BLUR
+   54 ACTIVE PETALS / SOLID VELVET FILL / DISTANT BLUR + SUBTLE FG SOFTNESS
+   SHIKIMORI-SAFE PURE CSS / SILKY SINUSOIDAL GLIDE / LOW GPU LOAD
+   ========================================================== */
+
+@media screen and (min-width: 1200px) {
+
+  .l-page {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .l-top_menu-v2 {
+    z-index: 10 !important;
+  }
+
+  .sakura-rain {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+    contain: strict;
+    animation: sakura-fadein 1.4s ease-out forwards;
+  }
+
+  @keyframes sakura-fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Отключаем лишние 54 элемента из разметки «О себе» без правки BBCode */
+  .sakura-petal:nth-child(n+55) {
+    display: none !important;
+    animation: none !important;
+  }
+
+  /* ==========================================================
+     КОНТЕЙНЕР ПАДЕНИЯ, ПАРАЛЛАКСА И ГЛУБИНЫ РЕЗКОСТИ
+     ========================================================== */
+
+  .sakura-petal {
+    position: absolute !important;
+    top: -15vh !important;
+    display: block !important;
+    width: calc(var(--petal-width) * 1.45 * var(--depth, 1)) !important;
+    height: calc(var(--petal-height) * 1.45 * var(--depth, 1)) !important;
+    left: var(--petal-left) !important;
+    opacity: calc(var(--petal-opacity) * var(--alpha, 1));
+    filter: blur(var(--blur, 0px));
+    perspective: 380px !important;
+    transform-style: preserve-3d !important;
+    transform: translate3d(0, 0, 0);
+    animation: sakura-fall var(--fall-time) linear var(--delay) infinite both !important;
+    will-change: transform;
+  }
+
+  @keyframes sakura-fall {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(var(--drift), 134vh, 0);
+    }
+  }
+
+  /* ==========================================================
+     3D-КОНТЕЙНЕР: ЗАОСТРЁННАЯ КАПЛЯ + ПЛАВНОЕ ПОКАЧИВАНИЕ
+     ========================================================== */
+
+  .sakura-shape {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4% 96% 18% 82% / 12% 88% 24% 76%;
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+
+    animation:
+      sakura-sway var(--sway-time) ease-in-out var(--delay) infinite alternate both,
+      sakura-spin var(--spin-time) linear var(--delay) infinite both;
+
+    will-change: translate, transform;
+  }
+
+  /* ==========================================================
+     ТЫЛЬНАЯ ПЛОТНАЯ ТЕНЕВАЯ СТОРОНА (Z = -0.35px)
+     ========================================================== */
+
+  .sakura-shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(
+        135deg,
+        var(--petal-tip) 0%,
+        var(--petal-color) 55%,
+        #f9c5d8 100%
+      );
+    transform: translate3d(0, 0, -0.35px);
+    backface-visibility: visible;
+    pointer-events: none;
+  }
+
+  /* ==========================================================
+     ЛИЦЕВАЯ ПЛОТНАЯ СТОРОНА (БЕЗ ПРОЗРАЧНЫХ ДЫР НА ТЁМНОМ ФОНЕ, Z = +0.35px)
+     ========================================================== */
+
+  .sakura-shape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      /* 1. Мягкий нежно-розовый/молочный свет на широкой части (непрозрачный!) */
+      radial-gradient(
+        ellipse 74% 68% at 72% 68%,
+        rgba(255, 240, 246, 0.94) 0%,
+        rgba(255, 220, 234, 0.55) 48%,
+        transparent 82%
+      ),
+      /* 2. Лёгкий блик вдоль верхнего изогнутого края */
+      radial-gradient(
+        ellipse 65% 24% at 46% 20%,
+        rgba(255, 255, 255, 0.85) 0%,
+        transparent 75%
+      ),
+      /* 3. Насыщенный розовый тон у острого кончика */
+      radial-gradient(
+        ellipse 58% 58% at 14% 20%,
+        var(--petal-tip) 0%,
+        rgba(226, 108, 150, 0.65) 50%,
+        transparent 88%
+      ),
+      /* 4. Плотная основа от насыщенного розового к нежно-розовому */
+      linear-gradient(
+        135deg,
+        var(--petal-tip) 0%,
+        var(--petal-color) 48%,
+        #ffd8e7 85%,
+        #ffebf2 100%
+      );
+    box-shadow:
+      inset 0 0 3px rgba(255, 245, 250, 0.65),
+      0 2px 5px rgba(70, 18, 44, 0.22);
+    transform: translate3d(0, 0, 0.35px);
+    backface-visibility: visible;
+    pointer-events: none;
+  }
+
+  /* ==========================================================
+     ПЛАВНОЕ ТРЁХМЕРНОЕ ВРАЩЕНИЕ
+     ========================================================== */
+
+  @keyframes sakura-spin {
+    0% {
+      transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+      transform:
+        rotateX(calc(360deg * var(--rx)))
+        rotateY(calc(360deg * var(--ry)))
+        rotateZ(calc(360deg * var(--rz)));
+    }
+  }
+
+  /* ==========================================================
+     ЗАОСТРЁННЫЕ И ИЗОГНУТЫЕ ФОРМЫ
+     ========================================================== */
+
+  .p01 .sakura-shape, .p07 .sakura-shape, .p13 .sakura-shape {
+    border-radius: 4% 96% 18% 82% / 12% 88% 24% 76%;
+  }
+
+  .p02 .sakura-shape, .p08 .sakura-shape, .p14 .sakura-shape {
+    border-radius: 2% 98% 6% 94% / 22% 78% 18% 82%;
+  }
+
+  .p03 .sakura-shape, .p09 .sakura-shape, .p15 .sakura-shape {
+    border-radius: 8% 92% 36% 64% / 16% 84% 42% 58%;
+  }
+
+  .p04 .sakura-shape, .p10 .sakura-shape, .p16 .sakura-shape {
+    border-radius: 3% 97% 12% 88% / 18% 82% 16% 84%;
+  }
+
+  .p05 .sakura-shape, .p11 .sakura-shape, .p17 .sakura-shape {
+    border-radius: 94% 6% 84% 16% / 86% 14% 76% 24%;
+  }
+
+  .p06 .sakura-shape, .p12 .sakura-shape, .p18 .sakura-shape {
+    border-radius: 96% 4% 90% 10% / 76% 24% 82% 18%;
+  }
+
+  /* Зеркальный плотный градиент для лепестков с острым кончиком справа */
+  .p05 .sakura-shape::after, .p11 .sakura-shape::after, .p17 .sakura-shape::after,
+  .p06 .sakura-shape::after, .p12 .sakura-shape::after, .p18 .sakura-shape::after {
+    background:
+      radial-gradient(
+        ellipse 74% 68% at 28% 68%,
+        rgba(255, 240, 246, 0.94) 0%,
+        rgba(255, 220, 234, 0.55) 48%,
+        transparent 82%
+      ),
+      radial-gradient(
+        ellipse 58% 58% at 86% 20%,
+        var(--petal-tip) 0%,
+        rgba(226, 108, 150, 0.65) 50%,
+        transparent 88%
+      ),
+      linear-gradient(
+        225deg,
+        var(--petal-tip) 0%,
+        var(--petal-color) 48%,
+        #ffd8e7 85%,
+        #ffebf2 100%
+      );
+  }
+
+  /* ==========================================================
+     18 ПЛОТНЫХ ЦВЕТОВЫХ И РАЗМЕРНЫХ ВАРИАЦИЙ
+     ========================================================== */
+
+  .p01 { --petal-width:20px; --petal-height:13px; --petal-tip:#dc6790; --petal-color:#f49ebb; --petal-opacity:0.95; }
+  .p02 { --petal-width:22px; --petal-height:10px; --petal-tip:#d65c86; --petal-color:#f093b3; --petal-opacity:0.94; }
+  .p03 { --petal-width:19px; --petal-height:15px; --petal-tip:#e4789e; --petal-color:#f8b2ca; --petal-opacity:0.92; }
+  .p04 { --petal-width:23px; --petal-height:12px; --petal-tip:#da648d; --petal-color:#f39ab9; --petal-opacity:0.95; }
+  .p05 { --petal-width:19px; --petal-height:13px; --petal-tip:#e06e96; --petal-color:#f6a6c2; --petal-opacity:0.94; }
+  .p06 { --petal-width:21px; --petal-height:9px;  --petal-tip:#d45882; --petal-color:#ee8eb0; --petal-opacity:0.92; }
+  .p07 { --petal-width:17px; --petal-height:12px; --petal-tip:#de6a93; --petal-color:#f5a2bf; --petal-opacity:0.90; }
+  .p08 { --petal-width:20px; --petal-height:10px; --petal-tip:#d8608a; --petal-color:#f296b6; --petal-opacity:0.92; }
+  .p09 { --petal-width:18px; --petal-height:14px; --petal-tip:#e67da2; --petal-color:#f9b7ce; --petal-opacity:0.90; }
+  .p10 { --petal-width:22px; --petal-height:12px; --petal-tip:#dc6790; --petal-color:#f49ebb; --petal-opacity:0.95; }
+  .p11 { --petal-width:18px; --petal-height:13px; --petal-tip:#e2729a; --petal-color:#f7abc6; --petal-opacity:0.92; }
+  .p12 { --petal-width:20px; --petal-height:9px;  --petal-tip:#d65c86; --petal-color:#f093b3; --petal-opacity:0.90; }
+  .p13 { --petal-width:19px; --petal-height:13px; --petal-tip:#df6c94; --petal-color:#f5a4c1; --petal-opacity:0.94; }
+  .p14 { --petal-width:21px; --petal-height:10px; --petal-tip:#d8608a; --petal-color:#f296b6; --petal-opacity:0.92; }
+  .p15 { --petal-width:17px; --petal-height:13px; --petal-tip:#e57ba0; --petal-color:#f8b4cc; --petal-opacity:0.90; }
+  .p16 { --petal-width:23px; --petal-height:12px; --petal-tip:#da648d; --petal-color:#f39ab9; --petal-opacity:0.95; }
+  .p17 { --petal-width:16px; --petal-height:11px; --petal-tip:#e3759c; --petal-color:#f7aec8; --petal-opacity:0.88; }
+  .p18 { --petal-width:19px; --petal-height:9px;  --petal-tip:#d55a84; --petal-color:#ef90b1; --petal-opacity:0.90; }
+
+  /* ==========================================================
+     ИНДИВИДУАЛЬНЫЕ ПАРАМЕТРЫ 54 ЛЕПЕСТКОВ (МЕЛКИЕ В БЛЮРЕ СЗАДИ, ПЛОТНЫЕ СПЕРЕДИ)
+     ========================================================== */
+
+  .sakura-petal:nth-child(1 ) { --petal-left:37.6%; --depth:1.12; --alpha:0.95; --blur:0.6px; --fall-time: 8.86s; --delay:0.05s; --sway:  3.7vw; --sway-time:2.82s; --drift: -9.3vw; --spin-time: 8.86s; --rx: 1; --ry:-1; --rz: 2; }
+  .sakura-petal:nth-child(2 ) { --petal-left:66.9%; --depth:0.59; --alpha:0.74; --blur:3.0px; --fall-time:12.45s; --delay:0.29s; --sway: -1.8vw; --sway-time:3.47s; --drift: -5.2vw; --spin-time:12.45s; --rx: 1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(3 ) { --petal-left:59.6%; --depth:1.01; --alpha:0.99; --blur:0px; --fall-time:10.08s; --delay:0.46s; --sway:  2.1vw; --sway-time:2.95s; --drift: -7.3vw; --spin-time:10.08s; --rx: 2; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(4 ) { --petal-left:90.7%; --depth:1.02; --alpha:0.95; --blur:0px; --fall-time: 9.34s; --delay:0.61s; --sway: -2.7vw; --sway-time:3.03s; --drift: -5.9vw; --spin-time: 9.34s; --rx:-1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(5 ) { --petal-left:32.1%; --depth:0.95; --alpha:0.93; --blur:0px; --fall-time:11.10s; --delay:0.75s; --sway:  2.9vw; --sway-time:3.41s; --drift: -4.9vw; --spin-time:11.10s; --rx: 1; --ry: 1; --rz: 1; }
+  .sakura-petal:nth-child(6 ) { --petal-left:92.5%; --depth:0.67; --alpha:0.77; --blur:2.8px; --fall-time:14.57s; --delay:0.88s; --sway: -1.5vw; --sway-time:4.63s; --drift: -4.6vw; --spin-time:14.57s; --rx: 1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(7 ) { --petal-left: 8.3%; --depth:1.08; --alpha:0.96; --blur:0.8px; --fall-time: 7.81s; --delay:1.01s; --sway:  2.8vw; --sway-time:2.50s; --drift:-10.0vw; --spin-time: 7.81s; --rx:-1; --ry: 1; --rz: 2; }
+  .sakura-petal:nth-child(8 ) { --petal-left:13.8%; --depth:0.95; --alpha:0.97; --blur:0px; --fall-time:10.61s; --delay:1.13s; --sway: -2.7vw; --sway-time:3.39s; --drift: -5.1vw; --spin-time:10.61s; --rx:-2; --ry:-2; --rz: 2; }
+  .sakura-petal:nth-child(9 ) { --petal-left:76.0%; --depth:0.67; --alpha:0.70; --blur:3.0px; --fall-time:11.50s; --delay:1.25s; --sway:  1.5vw; --sway-time:4.34s; --drift: -3.4vw; --spin-time:11.50s; --rx: 1; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(10) { --petal-left:55.9%; --depth:0.70; --alpha:0.77; --blur:3.0px; --fall-time:13.94s; --delay:1.37s; --sway: -1.7vw; --sway-time:4.14s; --drift: -3.8vw; --spin-time:13.94s; --rx: 1; --ry:-1; --rz:-1; }
+  .sakura-petal:nth-child(11) { --petal-left:52.2%; --depth:1.04; --alpha:0.94; --blur:0px; --fall-time:10.74s; --delay:1.48s; --sway:  2.0vw; --sway-time:2.94s; --drift: -8.7vw; --spin-time:10.74s; --rx: 1; --ry:-1; --rz:-1; }
+  .sakura-petal:nth-child(12) { --petal-left: 6.5%; --depth:1.04; --alpha:0.93; --blur:0px; --fall-time:10.70s; --delay:1.59s; --sway: -2.3vw; --sway-time:3.11s; --drift: -6.9vw; --spin-time:10.70s; --rx:-1; --ry: 2; --rz: 2; }
+  .sakura-petal:nth-child(13) { --petal-left:12.0%; --depth:1.17; --alpha:0.96; --blur:0.7px; --fall-time: 7.95s; --delay:1.70s; --sway:  3.7vw; --sway-time:2.68s; --drift:-10.6vw; --spin-time: 7.95s; --rx: 2; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(14) { --petal-left: 1.0%; --depth:0.97; --alpha:0.96; --blur:0px; --fall-time:10.30s; --delay:1.80s; --sway: -2.9vw; --sway-time:3.70s; --drift: -4.6vw; --spin-time:10.30s; --rx: 2; --ry:-2; --rz:-1; }
+  .sakura-petal:nth-child(15) { --petal-left:35.8%; --depth:0.63; --alpha:0.75; --blur:2.8px; --fall-time:13.13s; --delay:1.91s; --sway:  1.5vw; --sway-time:4.43s; --drift: -4.0vw; --spin-time:13.13s; --rx: 1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(16) { --petal-left:85.2%; --depth:0.61; --alpha:0.71; --blur:3.0px; --fall-time:13.44s; --delay:2.01s; --sway: -1.2vw; --sway-time:3.45s; --drift: -4.8vw; --spin-time:13.44s; --rx:-1; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(17) { --petal-left: 2.8%; --depth:0.99; --alpha:0.94; --blur:0px; --fall-time: 9.80s; --delay:2.11s; --sway:  2.8vw; --sway-time:3.04s; --drift: -8.2vw; --spin-time: 9.80s; --rx: 1; --ry:-2; --rz: 2; }
+  .sakura-petal:nth-child(18) { --petal-left:68.7%; --depth:1.21; --alpha:0.97; --blur:0.7px; --fall-time: 8.60s; --delay:2.21s; --sway: -2.8vw; --sway-time:2.85s; --drift: -6.7vw; --spin-time: 8.60s; --rx:-2; --ry:-1; --rz:-1; }
+  .sakura-petal:nth-child(19) { --petal-left:98.0%; --depth:0.90; --alpha:0.99; --blur:0px; --fall-time: 9.01s; --delay:2.31s; --sway:  2.7vw; --sway-time:3.68s; --drift: -8.3vw; --spin-time: 9.01s; --rx:-1; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(20) { --petal-left:87.0%; --depth:0.70; --alpha:0.78; --blur:2.3px; --fall-time:14.45s; --delay:2.41s; --sway: -2.0vw; --sway-time:4.01s; --drift: -4.9vw; --spin-time:14.45s; --rx:-1; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(21) { --petal-left:77.9%; --depth:1.21; --alpha:0.98; --blur:0.7px; --fall-time: 8.63s; --delay:2.50s; --sway:  3.5vw; --sway-time:3.49s; --drift: -8.9vw; --spin-time: 8.63s; --rx:-2; --ry:-1; --rz:-1; }
+  .sakura-petal:nth-child(22) { --petal-left:54.1%; --depth:0.70; --alpha:0.72; --blur:2.4px; --fall-time:12.73s; --delay:2.60s; --sway: -1.5vw; --sway-time:3.46s; --drift: -4.6vw; --spin-time:12.73s; --rx:-1; --ry: 1; --rz: 1; }
+  .sakura-petal:nth-child(23) { --petal-left:81.5%; --depth:0.93; --alpha:0.97; --blur:0px; --fall-time: 9.98s; --delay:2.69s; --sway:  2.8vw; --sway-time:2.95s; --drift: -8.3vw; --spin-time: 9.98s; --rx: 1; --ry: 1; --rz:-1; }
+  .sakura-petal:nth-child(24) { --petal-left:41.3%; --depth:0.64; --alpha:0.79; --blur:3.1px; --fall-time:12.39s; --delay:2.79s; --sway: -1.4vw; --sway-time:3.61s; --drift: -3.6vw; --spin-time:12.39s; --rx: 1; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(25) { --petal-left: 4.7%; --depth:0.91; --alpha:0.99; --blur:0px; --fall-time: 9.78s; --delay:2.88s; --sway:  2.0vw; --sway-time:3.19s; --drift: -7.8vw; --spin-time: 9.78s; --rx:-2; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(26) { --petal-left:19.3%; --depth:0.67; --alpha:0.72; --blur:3.2px; --fall-time:11.59s; --delay:2.97s; --sway: -1.4vw; --sway-time:4.66s; --drift: -5.4vw; --spin-time:11.59s; --rx: 1; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(27) { --petal-left:33.9%; --depth:1.08; --alpha:0.97; --blur:0.5px; --fall-time: 8.88s; --delay:3.06s; --sway:  2.6vw; --sway-time:2.90s; --drift: -6.5vw; --spin-time: 8.88s; --rx:-1; --ry: 1; --rz: 1; }
+  .sakura-petal:nth-child(28) { --petal-left:50.4%; --depth:0.60; --alpha:0.76; --blur:2.4px; --fall-time:14.53s; --delay:3.15s; --sway: -1.3vw; --sway-time:4.10s; --drift: -5.2vw; --spin-time:14.53s; --rx:-1; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(29) { --petal-left:74.2%; --depth:0.72; --alpha:0.78; --blur:2.4px; --fall-time:12.07s; --delay:3.24s; --sway:  1.7vw; --sway-time:4.66s; --drift: -5.4vw; --spin-time:12.07s; --rx:-1; --ry:-1; --rz:-1; }
+  .sakura-petal:nth-child(30) { --petal-left:39.4%; --depth:0.96; --alpha:0.94; --blur:0px; --fall-time:10.45s; --delay:3.33s; --sway: -2.4vw; --sway-time:3.53s; --drift: -8.7vw; --spin-time:10.45s; --rx: 1; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(31) { --petal-left:88.8%; --depth:0.60; --alpha:0.81; --blur:2.9px; --fall-time:13.57s; --delay:3.42s; --sway:  2.1vw; --sway-time:4.01s; --drift: -4.9vw; --spin-time:13.57s; --rx:-1; --ry: 1; --rz: 1; }
+  .sakura-petal:nth-child(32) { --petal-left:17.5%; --depth:0.58; --alpha:0.73; --blur:2.9px; --fall-time:13.25s; --delay:3.51s; --sway: -1.4vw; --sway-time:3.91s; --drift: -5.4vw; --spin-time:13.25s; --rx: 1; --ry:-1; --rz: 1; }
+  .sakura-petal:nth-child(33) { --petal-left:65.1%; --depth:0.59; --alpha:0.80; --blur:2.2px; --fall-time:14.66s; --delay:3.59s; --sway:  1.6vw; --sway-time:3.60s; --drift: -5.7vw; --spin-time:14.66s; --rx: 1; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(34) { --petal-left:79.7%; --depth:0.67; --alpha:0.77; --blur:3.0px; --fall-time:14.07s; --delay:3.68s; --sway: -1.2vw; --sway-time:3.65s; --drift: -5.2vw; --spin-time:14.07s; --rx:-1; --ry:-2; --rz: 1; }
+  .sakura-petal:nth-child(35) { --petal-left:43.1%; --depth:0.90; --alpha:0.95; --blur:0px; --fall-time: 9.85s; --delay:3.76s; --sway:  2.7vw; --sway-time:4.07s; --drift: -7.3vw; --spin-time: 9.85s; --rx: 2; --ry: 1; --rz: 1; }
+  .sakura-petal:nth-child(36) { --petal-left:24.8%; --depth:0.99; --alpha:0.94; --blur:0px; --fall-time:10.74s; --delay:3.85s; --sway: -2.2vw; --sway-time:3.19s; --drift: -4.8vw; --spin-time:10.74s; --rx: 1; --ry:-2; --rz: 1; }
+  .sakura-petal:nth-child(37) { --petal-left:48.6%; --depth:0.72; --alpha:0.68; --blur:2.9px; --fall-time:13.55s; --delay:3.93s; --sway:  1.4vw; --sway-time:4.02s; --drift: -4.4vw; --spin-time:13.55s; --rx:-1; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(38) { --petal-left:94.3%; --depth:1.00; --alpha:0.95; --blur:0px; --fall-time: 9.48s; --delay:4.02s; --sway: -2.7vw; --sway-time:3.98s; --drift: -5.8vw; --spin-time: 9.48s; --rx: 1; --ry:-1; --rz: 2; }
+  .sakura-petal:nth-child(39) { --petal-left:57.7%; --depth:0.99; --alpha:0.94; --blur:0px; --fall-time:11.01s; --delay:4.10s; --sway:  2.9vw; --sway-time:4.00s; --drift: -7.2vw; --spin-time:11.01s; --rx: 1; --ry: 2; --rz: 2; }
+  .sakura-petal:nth-child(40) { --petal-left:72.4%; --depth:1.13; --alpha:0.98; --blur:0.8px; --fall-time: 8.99s; --delay:4.18s; --sway: -2.7vw; --sway-time:2.52s; --drift: -8.9vw; --spin-time: 8.99s; --rx:-1; --ry: 2; --rz: 2; }
+  .sakura-petal:nth-child(41) { --petal-left:83.4%; --depth:0.69; --alpha:0.77; --blur:3.2px; --fall-time:13.41s; --delay:4.27s; --sway:  1.2vw; --sway-time:4.52s; --drift: -5.2vw; --spin-time:13.41s; --rx:-1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(42) { --petal-left:63.2%; --depth:0.61; --alpha:0.74; --blur:2.5px; --fall-time:11.94s; --delay:4.35s; --sway: -2.0vw; --sway-time:3.80s; --drift: -5.4vw; --spin-time:11.94s; --rx:-1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(43) { --petal-left:61.4%; --depth:0.68; --alpha:0.78; --blur:3.0px; --fall-time:11.76s; --delay:4.43s; --sway:  2.1vw; --sway-time:3.83s; --drift: -3.0vw; --spin-time:11.76s; --rx:-1; --ry:-2; --rz:-1; }
+  .sakura-petal:nth-child(44) { --petal-left:96.2%; --depth:1.09; --alpha:1.00; --blur:0.7px; --fall-time: 7.90s; --delay:4.51s; --sway: -3.7vw; --sway-time:3.10s; --drift:-10.8vw; --spin-time: 7.90s; --rx: 1; --ry: 2; --rz: 1; }
+  .sakura-petal:nth-child(45) { --petal-left:30.3%; --depth:0.96; --alpha:0.93; --blur:0px; --fall-time:10.32s; --delay:4.59s; --sway:  2.4vw; --sway-time:3.08s; --drift: -7.5vw; --spin-time:10.32s; --rx:-1; --ry: 1; --rz: 2; }
+  .sakura-petal:nth-child(46) { --petal-left:10.2%; --depth:0.96; --alpha:0.98; --blur:0px; --fall-time: 9.34s; --delay:4.67s; --sway: -2.4vw; --sway-time:3.07s; --drift: -9.0vw; --spin-time: 9.34s; --rx: 2; --ry:-2; --rz:-1; }
+  .sakura-petal:nth-child(47) { --petal-left:15.6%; --depth:0.65; --alpha:0.69; --blur:2.4px; --fall-time:12.91s; --delay:4.75s; --sway:  1.3vw; --sway-time:3.41s; --drift: -3.0vw; --spin-time:12.91s; --rx:-1; --ry:-2; --rz:-1; }
+  .sakura-petal:nth-child(48) { --petal-left:28.5%; --depth:1.00; --alpha:0.93; --blur:0px; --fall-time:10.50s; --delay:4.83s; --sway: -2.1vw; --sway-time:3.57s; --drift: -6.1vw; --spin-time:10.50s; --rx:-2; --ry: 1; --rz:-1; }
+  .sakura-petal:nth-child(49) { --petal-left:26.6%; --depth:1.03; --alpha:1.00; --blur:0px; --fall-time: 9.32s; --delay:4.91s; --sway:  2.3vw; --sway-time:3.50s; --drift: -7.0vw; --spin-time: 9.32s; --rx: 2; --ry: 1; --rz:-1; }
+  .sakura-petal:nth-child(50) { --petal-left:21.1%; --depth:1.11; --alpha:0.99; --blur:0.8px; --fall-time: 7.28s; --delay:4.99s; --sway: -3.0vw; --sway-time:3.41s; --drift: -6.8vw; --spin-time: 7.28s; --rx: 2; --ry: 2; --rz:-1; }
+  .sakura-petal:nth-child(51) { --petal-left:70.5%; --depth:0.68; --alpha:0.68; --blur:2.8px; --fall-time:13.34s; --delay:5.07s; --sway:  1.9vw; --sway-time:4.58s; --drift: -4.1vw; --spin-time:13.34s; --rx: 1; --ry:-1; --rz:-1; }
+  .sakura-petal:nth-child(52) { --petal-left:23.0%; --depth:1.12; --alpha:0.96; --blur:0.7px; --fall-time: 7.32s; --delay:5.14s; --sway: -3.0vw; --sway-time:3.17s; --drift:-10.4vw; --spin-time: 7.32s; --rx:-2; --ry: 1; --rz:-1; }
+  .sakura-petal:nth-child(53) { --petal-left:44.9%; --depth:0.69; --alpha:0.69; --blur:2.6px; --fall-time:12.63s; --delay:5.22s; --sway:  1.4vw; --sway-time:3.62s; --drift: -5.4vw; --spin-time:12.63s; --rx: 1; --ry: 1; --rz: 1; }
+  .sakura-petal:nth-child(54) { --petal-left:46.8%; --depth:0.62; --alpha:0.78; --blur:3.1px; --fall-time:14.53s; --delay:5.30s; --sway: -2.2vw; --sway-time:3.89s; --drift: -5.8vw; --spin-time:14.53s; --rx: 1; --ry: 2; --rz: 1; }
+
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-rain,
+  .sakura-petal,
+  .sakura-shape {
+    animation: none !important;
+  }
+}
