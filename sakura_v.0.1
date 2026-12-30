@@ -598,3 +598,129 @@
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   SAKURA v.0.2 — INDIVIDUAL FALL SPEEDS FOR 108 PETALS
+   Диапазон падения: 3–8 секунд
+   ========================================================================== */
+
+@media screen and (min-width: 1200px) {
+
+  /* Отключаем влияние старых групповых прибавок.
+     Каждому лепестку назначается собственное время. */
+
+  .sakura-rain > .sakura-petal:nth-child(1)   { --fall-time: 4.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(2)   { --fall-time: 3.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(3)   { --fall-time: 6.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(4)   { --fall-time: 4.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(5)   { --fall-time: 7.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(6)   { --fall-time: 3.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(7)   { --fall-time: 5.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(8)   { --fall-time: 4.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(9)   { --fall-time: 6.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(10)  { --fall-time: 3.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(11)  { --fall-time: 5.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(12)  { --fall-time: 7.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(13)  { --fall-time: 4.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(14)  { --fall-time: 3.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(15)  { --fall-time: 6.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(16)  { --fall-time: 5.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(17)  { --fall-time: 4.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(18)  { --fall-time: 7.1s !important; }
+
+  .sakura-rain > .sakura-petal:nth-child(19)  { --fall-time: 3.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(20)  { --fall-time: 6.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(21)  { --fall-time: 4.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(22)  { --fall-time: 7.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(23)  { --fall-time: 5.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(24)  { --fall-time: 3.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(25)  { --fall-time: 6.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(26)  { --fall-time: 4.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(27)  { --fall-time: 7.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(28)  { --fall-time: 3.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(29)  { --fall-time: 5.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(30)  { --fall-time: 4.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(31)  { --fall-time: 7.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(32)  { --fall-time: 5.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(33)  { --fall-time: 3.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(34)  { --fall-time: 6.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(35)  { --fall-time: 4.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(36)  { --fall-time: 7.2s !important; }
+
+  .sakura-rain > .sakura-petal:nth-child(37)  { --fall-time: 5.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(38)  { --fall-time: 3.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(39)  { --fall-time: 6.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(40)  { --fall-time: 4.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(41)  { --fall-time: 7.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(42)  { --fall-time: 5.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(43)  { --fall-time: 3.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(44)  { --fall-time: 6.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(45)  { --fall-time: 4.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(46)  { --fall-time: 7.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(47)  { --fall-time: 5.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(48)  { --fall-time: 3.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(49)  { --fall-time: 6.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(50)  { --fall-time: 4.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(51)  { --fall-time: 7.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(52)  { --fall-time: 5.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(53)  { --fall-time: 3.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(54)  { --fall-time: 6.5s !important; }
+
+  .sakura-rain > .sakura-petal:nth-child(55)  { --fall-time: 4.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(56)  { --fall-time: 7.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(57)  { --fall-time: 5.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(58)  { --fall-time: 3.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(59)  { --fall-time: 6.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(60)  { --fall-time: 4.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(61)  { --fall-time: 7.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(62)  { --fall-time: 5.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(63)  { --fall-time: 3.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(64)  { --fall-time: 6.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(65)  { --fall-time: 4.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(66)  { --fall-time: 7.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(67)  { --fall-time: 5.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(68)  { --fall-time: 3.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(69)  { --fall-time: 6.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(70)  { --fall-time: 4.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(71)  { --fall-time: 7.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(72)  { --fall-time: 5.2s !important; }
+
+  .sakura-rain > .sakura-petal:nth-child(73)  { --fall-time: 3.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(74)  { --fall-time: 6.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(75)  { --fall-time: 4.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(76)  { --fall-time: 7.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(77)  { --fall-time: 5.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(78)  { --fall-time: 3.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(79)  { --fall-time: 6.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(80)  { --fall-time: 4.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(81)  { --fall-time: 7.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(82)  { --fall-time: 5.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(83)  { --fall-time: 3.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(84)  { --fall-time: 6.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(85)  { --fall-time: 4.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(86)  { --fall-time: 7.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(87)  { --fall-time: 5.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(88)  { --fall-time: 3.3s !important; }
+  .sakura-rain > .sakura-petal:nth-child(89)  { --fall-time: 6.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(90)  { --fall-time: 4.5s !important; }
+
+  .sakura-rain > .sakura-petal:nth-child(91)  { --fall-time: 7.6s !important; }
+  .sakura-rain > .sakura-petal:nth-child(92)  { --fall-time: 5.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(93)  { --fall-time: 3.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(94)  { --fall-time: 6.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(95)  { --fall-time: 4.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(96)  { --fall-time: 7.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(97)  { --fall-time: 5.7s !important; }
+  .sakura-rain > .sakura-petal:nth-child(98)  { --fall-time: 3.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(99)  { --fall-time: 6.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(100) { --fall-time: 4.2s !important; }
+  .sakura-rain > .sakura-petal:nth-child(101) { --fall-time: 7.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(102) { --fall-time: 5.4s !important; }
+  .sakura-rain > .sakura-petal:nth-child(103) { --fall-time: 3.8s !important; }
+  .sakura-rain > .sakura-petal:nth-child(104) { --fall-time: 6.5s !important; }
+  .sakura-rain > .sakura-petal:nth-child(105) { --fall-time: 4.9s !important; }
+  .sakura-rain > .sakura-petal:nth-child(106) { --fall-time: 7.1s !important; }
+  .sakura-rain > .sakura-petal:nth-child(107) { --fall-time: 5.0s !important; }
+  .sakura-rain > .sakura-petal:nth-child(108) { --fall-time: 3.6s !important; }
+
+}
